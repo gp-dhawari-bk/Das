@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ग्रामपंचायत वेबपोर्टल | मुख्यमंत्री समृद्ध पंचायतराज अभियान</title>
+  <style>
+    :root {
+      --primary: #1b5e20;
+      --secondary: #e65100;
+      --bg: #f4f7f5;
+      --card: #ffffff;
+      --text: #1f2937;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; }
+    header { background: var(--primary); color: #fff; padding: 12px 5%; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
+    .brand h1 { font-size: 1.4rem; }
+    .brand p { font-size: 0.85rem; opacity: 0.9; }
+    .controls { display: flex; gap: 12px; align-items: center; }
+    button.lang-btn { background: var(--secondary); color: #fff; border: none; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-weight: bold; }
+    nav { background: #144318; padding: 10px 5%; display: flex; flex-wrap: wrap; gap: 14px; font-size: 0.9rem; }
+    nav a { color: #e8f5e9; text-decoration: none; font-weight: 500; }
+    nav a:hover { text-decoration: underline; }
+    .search-bar { padding: 12px 5%; background: #fff; border-bottom: 1px solid #ddd; display: flex; gap: 10px; }
+    .search-bar input { flex: 1; padding: 8px 12px; border: 1px solid #ccc; border-radius: 6px; }
+    .hero { background: linear-gradient(135deg, #1b5e20, #2e7d32); color: #fff; padding: 40px 5%; text-align: center; }
+    .hero h2 { font-size: 2rem; margin-bottom: 8px; }
+    .container { max-width: 1150px; margin: 24px auto; padding: 0 16px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-bottom: 24px; }
+    .card { background: var(--card); padding: 18px; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+    .stat-num { font-size: 1.8rem; font-weight: bold; color: var(--primary); }
+    .section-title { font-size: 1.3rem; color: var(--primary); margin: 28px 0 12px; border-left: 4px solid var(--secondary); padding-left: 10px; }
+    .badge { display: inline-block; background: #e8f5e9; color: var(--primary); padding: 2px 8px; border-radius: 4px; font-size: 0.8rem; font-weight: bold; margin-bottom: 6px; }
+    .progress-wrap { background: #e5e7eb; border-radius: 20px; height: 14px; overflow: hidden; margin-top: 6px; }
+    .progress-fill { background: var(--primary); height: 100%; border-radius: 20px; }
+    .leader-img, .project-img { width: 100%; height: 160px; object-fit: cover; border-radius: 8px; margin-bottom: 10px; }
+    form input, form textarea { width: 100%; padding: 10px; margin-bottom: 10px; border: 1px solid #ccc; border-radius: 6px; }
+    form button { background: var(--primary); color: #fff; border: none; padding: 10px 18px; border-radius: 6px; cursor: pointer; font-weight: bold; }
+    footer { background: #144318; color: #e8f5e9; text-align: center; padding: 20px 5%; margin-top: 40px; font-size: 0.88rem; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <h1 id="gp-name">ग्रामपंचायत</h1>
+    <p id="gp-address">महाराष्ट्र शासन - ग्राम विकास विभाग</p>
+  </div>
+  <div class="controls">
+    <button class="lang-btn" onclick="toggleLang()">मराठी / English</button>
+    <a href="https://app.pagescms.org" target="_blank" style="color:#fff; font-size:0.85rem; text-decoration:underline;">Admin Login</a>
+  </div>
+</header>
+
+<nav>
+  <a href="#home">मुख्यपृष्ठ</a>
+  <a href="#dashboard">प्रगती डॅशबोर्ड</a>
+  <a href="#announcements">घोषणा</a>
+  <a href="#projects">विकास कामे</a>
+  <a href="#schemes">योजना</a>
+  <a href="#about">पदाधिकारी</a>
+  <a href="#grievance">तक्रार निवारण</a>
+  <a href="#contact">संपर्क</a>
+</nav>
+
+<div class="search-bar">
+  <input type="text" id="searchInput" placeholder="वेबसाइटवर शोधा (उदा. रस्ता, आवास, ग्रामसभा)..." onkeyup="filterContent()">
+</div>
+
+<section id="home" class="hero">
+  <h2 id="gp-slogan">स्मार्ट व्हिलेज, समृद्ध ग्रामपंचायत</h2>
+  <p id="suvichar">स्वच्छ गाव, सुंदर गाव</p>
+</section>
+
+<div class="container">
+  <h3 class="section-title" id="dashboard">माझे गाव, माझी प्रगती (डॅशबोर्ड)</h3>
+  <div class="grid">
+    <div class="card"><div>लोकसंख्या</div><div class="stat-num" id="stat-pop">-</div></div>
+    <div class="card"><div>घरसंख्या</div><div class="stat-num" id="stat-house">-</div></div>
+    <div class="card"><div>साक्षरता दर</div><div class="stat-num" id="stat-lit">-</div></div>
+    <div class="card"><div>एकूण प्रभाग</div><div class="stat-num" id="stat-wards">-</div></div>
+    <div class="card">
+      <div>नळजोडणी कव्हरेज: <strong id="stat-water-txt">0%</strong></div>
+      <div class="progress-wrap"><div class="progress-fill" id="stat-water-bar" style="width:0%"></div></div>
+    </div>
+    <div class="card">
+      <div>स्वच्छता कव्हरेज: <strong id="stat-san-txt">0%</strong></div>
+      <div class="progress-wrap"><div class="progress-fill" id="stat-san-bar" style="width:0%"></div></div>
+    </div>
+    <div class="card"><div>वृक्षारोपण संख्या</div><div class="stat-num" id="stat-trees">-</div></div>
+  </div>
+
+  <h3 class="section-title" id="announcements">ताज्या घोषणा व परिपत्रके</h3>
+  <div id="announcements-list" class="grid"></div>
+
+  <h3 class="section-title" id="projects">विकास कामे आणि प्रकल्प</h3>
+  <div id="projects-list" class="grid"></div>
+
+  <h3 class="section-title" id="schemes">योजना व लाभार्थी माहिती</h3>
+  <div id="schemes-list" class="grid"></div>
+
+  <h3 class="section-title" id="about">आपले नेते व पदाधिकारी</h3>
+  <div id="leaders-list" class="grid"></div>
+
+  <h3 class="section-title" id="grievance">ऑनलाइन तक्रार निवारण व फीडबॅक फॉर्म</h3>
+  <div class="card">
+    <form id="grievance-form" method="POST">
+      <input type="text" name="name" placeholder="तुमचे पूर्ण नाव" required />
+      <input type="tel" name="phone" placeholder="मोबाईल क्रमांक" required />
+      <textarea name="message" rows="4" placeholder="तुमची तक्रार किंवा सूचना येथे लिहा..." required></textarea>
+      <button type="submit">तक्रार / सूचना पाठवा</button>
+    </form>
+  </div>
+</div>
+
+<footer id="contact">
+  <p id="footer-ownership">ग्रामपंचायत कार्यालय | महाराष्ट्र शासन, ग्राम विकास विभाग</p>
+  <p id="footer-contact"></p>
+  <p style="margin-top:6px; opacity:0.8;">© २०२६ सर्व हक्क राखीव | मुख्यमंत्री समृद्ध पंचायतराज अभियान मार्गदर्शक तत्त्वांवर आधारित</p>
+</footer>
+
+<script>
+  let siteData = {}, projectsData = { projects: [] }, schemesData = { schemes: [] };
+  let lang = 'mr';
+
+  async function loadAllData() {
+    try {
+      const [sRes, pRes, scRes] = await Promise.all([
+        fetch('./data/site.json'),
+        fetch('./data/projects.json'),
+        fetch('./data/schemes.json')
+      ]);
+      siteData = await sRes.json();
+      projectsData = await pRes.json();
+      schemesData = await scRes.json();
+      render();
+    } catch (e) {
+      console.error('डेटा लोड करताना त्रुटी:', e);
+    }
+  }
+
+  function toggleLang() {
+    lang = lang === 'mr' ? 'en' : 'mr';
+    render();
+  }
+
+  function render() {
+    document.getElementById('gp-name').textContent = lang === 'mr' ? siteData.gp_name_mr : siteData.gp_name_en;
+    document.getElementById('gp-slogan').textContent = lang === 'mr' ? siteData.slogan_mr : siteData.slogan_en;
+    document.getElementById('gp-address').textContent = siteData.address_mr;
+    document.getElementById('suvichar').textContent = siteData.suvichar_mr;
+    document.getElementById('grievance-form').action = siteData.formspree_url;
+    document.getElementById('footer-ownership').textContent = (lang === 'mr' ? siteData.gp_name_mr : siteData.gp_name_en) + " | " + siteData.address_mr;
+    document.getElementById('footer-contact').textContent = `संपर्क: ${siteData.phone} | ईमेल: ${siteData.email}`;
+
+    const s = siteData.stats;
+    document.getElementById('stat-pop').textContent = s.population;
+    document.getElementById('stat-house').textContent = s.households;
+    document.getElementById('stat-lit').textContent = s.literacy;
+    document.getElementById('stat-wards').textContent = s.wards;
+    document.getElementById('stat-water-txt').textContent = s.water_coverage + '%';
+    document.getElementById('stat-water-bar').style.width = s.water_coverage + '%';
+    document.getElementById('stat-san-txt').textContent = s.sanitation_coverage + '%';
+    document.getElementById('stat-san-bar').style.width = s.sanitation_coverage + '%';
+    document.getElementById('stat-trees').textContent = s.trees_planted;
+
+    document.getElementById('announcements-list').innerHTML = (siteData.announcements || []).map(a => `
+      <div class="card searchable">
+        <small>${a.date}</small>
+        <p><strong>${lang === 'mr' ? a.title_mr : a.title_en}</strong></p>
+        ${a.link && a.link !== '#' ? `<a href="${a.link}" target="_blank" style="color:var(--secondary); font-size:0.85rem;">पहा / डाउनलोड करा</a>` : ''}
+      </div>
+    `).join('');
+
+    document.getElementById('projects-list').innerHTML = (projectsData.projects || []).map(p => `
+      <div class="card searchable">
+        ${p.image ? `<img src=".${p.image}" class="project-img" alt="${p.title_mr}" />` : ''}
+        <span class="badge">${p.category} | ${p.year}</span>
+        <h4>${lang === 'mr' ? p.title_mr : p.title_en}</h4>
+        <p><strong>खर्च:</strong> ${p.cost}</p>
+        <p style="font-size:0.9rem; margin-top:4px;">${p.impact_mr}</p>
+      </div>
+    `).join('');
+
+    document.getElementById('schemes-list').innerHTML = (schemesData.schemes || []).map(sc => `
+      <div class="card searchable">
+        <span class="badge">लाभार्थी: ${sc.beneficiaries_count}</span>
+        <h4>${lang === 'mr' ? sc.name_mr : sc.name_en}</h4>
+        <p style="font-size:0.9rem; margin-top:4px;"><strong>पात्रता:</strong> ${sc.eligibility_mr}</p>
+        <p style="font-size:0.9rem;"><strong>कागदपत्रे:</strong> ${sc.documents_mr}</p>
+      </div>
+    `).join('');
+
+    document.getElementById('leaders-list').innerHTML = (siteData.leaders || []).map(l => `
+      <div class="card searchable">
+        ${l.photo ? `<img src=".${l.photo}" class="leader-img" alt="${l.name_mr}" />` : ''}
+        <p><strong>${l.name_mr}</strong></p>
+        <p>${l.role_mr}</p>
+        <small>मो.: ${l.phone}</small>
+      </div>
+    `).join('');
+  }
+
+  function filterContent() {
+    const q = document.getElementById('searchInput').value.toLowerCase();
+    document.querySelectorAll('.searchable').forEach(el => {
+      el.style.display = el.textContent.toLowerCase().includes(q) ? '' : 'none';
+    });
+  }
+
+  loadAllData();
+</script>
+
+</body>
+</html>
