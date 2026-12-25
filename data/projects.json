@@ -1,0 +1,22 @@
+{
+  "projects": [
+    {
+      "title_mr": "सिमेंट काँक्रीट रस्ता बांधकाम (प्रभाग क्र. १)",
+      "title_en": "Cement Concrete Road Construction (Ward No. 1)",
+      "category": "पूर्ण",
+      "year": "2025-26",
+      "cost": "₹ 8,50,000",
+      "impact_mr": "पावसाळ्यात ग्रामस्थांची चिखलातून सुटका झाली.",
+      "image": ""
+    },
+    {
+      "title_mr": "जलजीवन मिशन नळ पाणीपुरवठा योजना",
+      "title_en": "Jal Jeevan Mission Piped Water Supply",
+      "category": "सुरू",
+      "year": "2026-27",
+      "cost": "₹ 45,00,000",
+      "impact_mr": "गावातील प्रत्येक घराला शुद्ध पिण्याचे पाणी.",
+      "image": ""
+    }
+  ]
+}
