@@ -1,0 +1,48 @@
+{
+  "gp_name_mr": "ग्रामपंचायत तल्हारी (झळकावाडीसह)",
+  "gp_name_en": "Gram Panchayat Tallari (incl. Jhalkawadi)",
+  "slogan_mr": "स्मार्ट व्हिलेज, समृद्ध ग्रामपंचायत",
+  "slogan_en": "Smart Village, Empowered People",
+  "address_mr": "ता. किनवट, जि. नांदेड | कार्यालय वेळ: स. १०:०० ते सा. ५:४५",
+  "phone": "",
+  "email": "",
+  "suvichar_mr": "स्वच्छ गाव, सुंदर गाव — समृद्धीचा हाच मार्ग आहे.",
+  "formspree_url": "https://formspree.io/f/mqpbkkbk",
+  "stats": {
+    "population": 2424,
+    "households": 172,
+    "literacy": "68%",
+    "wards": 3,
+    "water_coverage": 0,
+    "sanitation_coverage": 0,
+    "trees_planted": 0
+  },
+  "announcements": [
+    {
+      "title_mr": "ग्रामसभा सूचना व मुख्यमंत्री समृद्ध पंचायतराज अभियान आढावा",
+      "title_en": "Gram Sabha Notice & Mukhyamantri Samruddha Panchayatraj Abhiyan Review",
+      "date": "2026-12-25",
+      "link": "#"
+    }
+  ],
+  "leaders": [
+    {
+      "name_mr": "सरपंच",
+      "role_mr": "सरपंच",
+      "phone": "",
+      "photo": ""
+    },
+    {
+      "name_mr": "उपसरपंच",
+      "role_mr": "उपसरपंच",
+      "phone": "",
+      "photo": ""
+    },
+    {
+      "name_mr": "ग्रामसेवक / ग्राम विकास अधिकारी",
+      "role_mr": "प्रशासकीय सचिव",
+      "phone": "",
+      "photo": ""
+    }
+  ]
+}
