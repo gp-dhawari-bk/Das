@@ -1,0 +1,153 @@
+media:
+  input: images
+  output: /images
+
+content:
+  - name: site_settings
+    label: "१. मुख्य माहिती व डॅशबोर्ड (Site Settings)"
+    type: file
+    path: data/site.json
+    format: json
+    fields:
+      - name: gp_name_mr
+        label: "ग्रामपंचायतीचे नाव (मराठी)"
+        type: string
+      - name: gp_name_en
+        label: "Gram Panchayat Name (English)"
+        type: string
+      - name: slogan_mr
+        label: "घोषवाक्य (मराठी)"
+        type: string
+      - name: slogan_en
+        label: "Slogan (English)"
+        type: string
+      - name: address_mr
+        label: "पत्ता व कामकाजाची वेळ"
+        type: string
+      - name: phone
+        label: "संपर्क क्रमांक"
+        type: string
+      - name: email
+        label: "ईमेल"
+        type: string
+      - name: suvichar_mr
+        label: "आजचा सुविचार"
+        type: string
+      - name: formspree_url
+        label: "तक्रार फॉर्म लिंक (Formspree)"
+        type: string
+      - name: stats
+        label: "गावाची आकडेवारी व प्रगती मीटर"
+        type: object
+        fields:
+          - name: population
+            label: "लोकसंख्या"
+            type: number
+          - name: households
+            label: "घरसंख्या"
+            type: number
+          - name: literacy
+            label: "साक्षरता दर (%)"
+            type: string
+          - name: wards
+            label: "एकूण प्रभाग"
+            type: number
+          - name: water_coverage
+            label: "नळजोडणी कव्हरेज (%)"
+            type: number
+          - name: sanitation_coverage
+            label: "स्वच्छता कव्हरेज (%)"
+            type: number
+          - name: trees_planted
+            label: "वृक्षारोपण संख्या"
+            type: number
+      - name: announcements
+        label: "ताज्या घोषणा व परिपत्रके"
+        type: list
+        fields:
+          - name: title_mr
+            label: "घोषणा (मराठी)"
+            type: string
+          - name: title_en
+            label: "Announcement (English)"
+            type: string
+          - name: date
+            label: "दिनांक"
+            type: string
+          - name: link
+            label: "पीडीएफ / लिंक (ऐच्छिक)"
+            type: string
+      - name: leaders
+        label: "पदाधिकारी व आपले नेते"
+        type: list
+        fields:
+          - name: name_mr
+            label: "नाव (मराठी)"
+            type: string
+          - name: role_mr
+            label: "पद (सरपंच/उपसरपंच/सदस्य/ग्रामसेवक)"
+            type: string
+          - name: phone
+            label: "मोबाईल"
+            type: string
+          - name: photo
+            label: "फोटो"
+            type: image
+
+  - name: projects_data
+    label: "२. विकास कामे व प्रकल्प (Projects)"
+    type: file
+    path: data/projects.json
+    format: json
+    fields:
+      - name: projects
+        label: "प्रकल्पांची यादी"
+        type: list
+        fields:
+          - name: title_mr
+            label: "कामाचे नाव (मराठी)"
+            type: string
+          - name: title_en
+            label: "Project Name (English)"
+            type: string
+          - name: category
+            label: "स्थिती (पूर्ण / सुरू / प्रस्तावित)"
+            type: string
+          - name: year
+            label: "वर्ष"
+            type: string
+          - name: cost
+            label: "अंदाजित खर्च"
+            type: string
+          - name: impact_mr
+            label: "परिणाम / उपयुक्तता"
+            type: string
+          - name: image
+            label: "कामाचा फोटो"
+            type: image
+
+  - name: schemes_data
+    label: "३. योजना व लाभार्थी (Schemes)"
+    type: file
+    path: data/schemes.json
+    format: json
+    fields:
+      - name: schemes
+        label: "योजनांची यादी"
+        type: list
+        fields:
+          - name: name_mr
+            label: "योजनेचे नाव (मराठी)"
+            type: string
+          - name: name_en
+            label: "Scheme Name (English)"
+            type: string
+          - name: eligibility_mr
+            label: "पात्रता"
+            type: string
+          - name: documents_mr
+            label: "आवश्यक कागदपत्रे"
+            type: string
+          - name: beneficiaries_count
+            label: "लाभार्थी संख्या"
+            type: number
