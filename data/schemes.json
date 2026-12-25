@@ -1,0 +1,18 @@
+{
+  "schemes": [
+    {
+      "name_mr": "प्रधानमंत्री आवास योजना (ग्रामीण)",
+      "name_en": "PM Awas Yojana (Gramin)",
+      "eligibility_mr": "कच्चे घर असलेले व आवास प्लस यादीतील पात्र कुटुंब.",
+      "documents_mr": "बँक पासबुक, ७/१२ किंवा नमुना ८, रेशन कार्ड.",
+      "beneficiaries_count": 45
+    },
+    {
+      "name_mr": "मनरेगा सिंचन विहीर योजना",
+      "name_en": "MGNREGS Irrigation Well Scheme",
+      "eligibility_mr": "अल्प व अत्यल्प भूधारक शेतकरी.",
+      "documents_mr": "जॉब कार्ड, ७/१२ उतारा, ८-अ उतारा, ग्रामसभा ठराव.",
+      "beneficiaries_count": 12
+    }
+  ]
+}
