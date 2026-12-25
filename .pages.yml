@@ -63,7 +63,8 @@ content:
             type: number
       - name: announcements
         label: "ताज्या घोषणा व परिपत्रके"
-        type: list
+        type: object
+        list: true
         fields:
           - name: title_mr
             label: "घोषणा (मराठी)"
@@ -79,7 +80,8 @@ content:
             type: string
       - name: leaders
         label: "पदाधिकारी व आपले नेते"
-        type: list
+        type: object
+        list: true
         fields:
           - name: name_mr
             label: "नाव (मराठी)"
@@ -102,7 +104,8 @@ content:
     fields:
       - name: projects
         label: "प्रकल्पांची यादी"
-        type: list
+        type: object
+        list: true
         fields:
           - name: title_mr
             label: "कामाचे नाव (मराठी)"
@@ -134,7 +137,8 @@ content:
     fields:
       - name: schemes
         label: "योजनांची यादी"
-        type: list
+        type: object
+        list: true
         fields:
           - name: name_mr
             label: "योजनेचे नाव (मराठी)"
