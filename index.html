@@ -1,216 +1,1794 @@
-<!DOCTYPE html>
-<html lang="mr">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ग्रामपंचायत वेबपोर्टल | मुख्यमंत्री समृद्ध पंचायतराज अभियान</title>
-  <style>
-    :root {
-      --primary: #1b5e20;
-      --secondary: #e65100;
-      --bg: #f4f7f5;
-      --card: #ffffff;
-      --text: #1f2937;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
-    body { background: var(--bg); color: var(--text); line-height: 1.6; }
-    header { background: var(--primary); color: #fff; padding: 12px 5%; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
-    .brand h1 { font-size: 1.4rem; }
-    .brand p { font-size: 0.85rem; opacity: 0.9; }
-    .controls { display: flex; gap: 12px; align-items: center; }
-    button.lang-btn { background: var(--secondary); color: #fff; border: none; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-weight: bold; }
-    nav { background: #144318; padding: 10px 5%; display: flex; flex-wrap: wrap; gap: 14px; font-size: 0.9rem; }
-    nav a { color: #e8f5e9; text-decoration: none; font-weight: 500; }
-    nav a:hover { text-decoration: underline; }
-    .search-bar { padding: 12px 5%; background: #fff; border-bottom: 1px solid #ddd; display: flex; gap: 10px; }
-    .search-bar input { flex: 1; padding: 8px 12px; border: 1px solid #ccc; border-radius: 6px; }
-    .hero { background: linear-gradient(135deg, #1b5e20, #2e7d32); color: #fff; padding: 40px 5%; text-align: center; }
-    .hero h2 { font-size: 2rem; margin-bottom: 8px; }
-    .container { max-width: 1150px; margin: 24px auto; padding: 0 16px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-bottom: 24px; }
-    .card { background: var(--card); padding: 18px; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
-    .stat-num { font-size: 1.8rem; font-weight: bold; color: var(--primary); }
-    .section-title { font-size: 1.3rem; color: var(--primary); margin: 28px 0 12px; border-left: 4px solid var(--secondary); padding-left: 10px; }
-    .badge { display: inline-block; background: #e8f5e9; color: var(--primary); padding: 2px 8px; border-radius: 4px; font-size: 0.8rem; font-weight: bold; margin-bottom: 6px; }
-    .progress-wrap { background: #e5e7eb; border-radius: 20px; height: 14px; overflow: hidden; margin-top: 6px; }
-    .progress-fill { background: var(--primary); height: 100%; border-radius: 20px; }
-    .leader-img, .project-img { width: 100%; height: 160px; object-fit: cover; border-radius: 8px; margin-bottom: 10px; }
-    form input, form textarea { width: 100%; padding: 10px; margin-bottom: 10px; border: 1px solid #ccc; border-radius: 6px; }
-    form button { background: var(--primary); color: #fff; border: none; padding: 10px 18px; border-radius: 6px; cursor: pointer; font-weight: bold; }
-    footer { background: #144318; color: #e8f5e9; text-align: center; padding: 20px 5%; margin-top: 40px; font-size: 0.88rem; }
-  </style>
-</head>
-<body>
+    <!DOCTYPE html>
+    <html lang="en" data-theme="orange">
 
-<header>
-  <div class="brand">
-    <h1 id="gp-name">ग्रामपंचायत</h1>
-    <p id="gp-address">महाराष्ट्र शासन - ग्राम विकास विभाग</p>
-  </div>
-  <div class="controls">
-    <button class="lang-btn" onclick="toggleLang()">मराठी / English</button>
-    <a href="https://app.pagescms.org" target="_blank" style="color:#fff; font-size:0.85rem; text-decoration:underline;">Admin Login</a>
-  </div>
-</header>
+        <head>
+            <title>ग्रामपंचायत दारिस्ते</title>
 
-<nav>
-  <a href="#home">मुख्यपृष्ठ</a>
-  <a href="#dashboard">प्रगती डॅशबोर्ड</a>
-  <a href="#announcements">घोषणा</a>
-  <a href="#projects">विकास कामे</a>
-  <a href="#schemes">योजना</a>
-  <a href="#about">पदाधिकारी</a>
-  <a href="#grievance">तक्रार निवारण</a>
-  <a href="#contact">संपर्क</a>
-</nav>
+            <meta charset="utf-8">
+            <meta http-equiv="X-UA-Compatible" content="IE=edge">
+            <meta name="viewport" content="width=device-width, initial-scale=1">
+            <meta name="description" content="">
+            <meta name="keywords" content="">
 
-<div class="search-bar">
-  <input type="text" id="searchInput" placeholder="वेबसाइटवर शोधा (उदा. रस्ता, आवास, ग्रामसभा)..." onkeyup="filterContent()">
-</div>
+            <link rel="shortcut icon" href="assets/images/icon.png" type="image/x-icon" />
+            <link href="assets/css/bootstrap.min.css" rel="stylesheet">
+            <link href="assets/css/normalize.css" rel="stylesheet">
+            <link href="assets/css/style.css" rel="stylesheet">
 
-<section id="home" class="hero">
-  <h2 id="gp-slogan">स्मार्ट व्हिलेज, समृद्ध ग्रामपंचायत</h2>
-  <p id="suvichar">स्वच्छ गाव, सुंदर गाव</p>
-</section>
+            <link rel="stylesheet" type="text/css" href="assets/fontawesome/css/fontawesome.css">
+            <link rel="stylesheet" type="text/css" href="assets/fontawesome/css/all.css">
+            <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=currency_rupee" />
+            <link rel="stylesheet" type="text/css" href="assets/css/ionicons.min.css">
+            <link href="assets/fancybox/jquery.fancybox.css?v=2.1.4" rel="stylesheet" />
 
-<div class="container">
-  <h3 class="section-title" id="dashboard">माझे गाव, माझी प्रगती (डॅशबोर्ड)</h3>
-  <div class="grid">
-    <div class="card"><div>लोकसंख्या</div><div class="stat-num" id="stat-pop">-</div></div>
-    <div class="card"><div>घरसंख्या</div><div class="stat-num" id="stat-house">-</div></div>
-    <div class="card"><div>साक्षरता दर</div><div class="stat-num" id="stat-lit">-</div></div>
-    <div class="card"><div>एकूण प्रभाग</div><div class="stat-num" id="stat-wards">-</div></div>
-    <div class="card">
-      <div>नळजोडणी कव्हरेज: <strong id="stat-water-txt">0%</strong></div>
-      <div class="progress-wrap"><div class="progress-fill" id="stat-water-bar" style="width:0%"></div></div>
-    </div>
-    <div class="card">
-      <div>स्वच्छता कव्हरेज: <strong id="stat-san-txt">0%</strong></div>
-      <div class="progress-wrap"><div class="progress-fill" id="stat-san-bar" style="width:0%"></div></div>
-    </div>
-    <div class="card"><div>वृक्षारोपण संख्या</div><div class="stat-num" id="stat-trees">-</div></div>
-  </div>
+            <link href="assets/owl/owl.carousel.css" rel="stylesheet" type="text/css">
+            <link href="assets/owl/owl.theme.css" rel="stylesheet" type="text/css">
+            <link href="assets/owl/owl.transitions.css" rel="stylesheet" type="text/css">
 
-  <h3 class="section-title" id="announcements">ताज्या घोषणा व परिपत्रके</h3>
-  <div id="announcements-list" class="grid"></div>
+            <link rel="stylesheet" href="assets/aos-master/dist/aos.css">
+            <link rel="preconnect" href="https://fonts.googleapis.com">
+            <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+            <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+            <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+        </head>
 
-  <h3 class="section-title" id="projects">विकास कामे आणि प्रकल्प</h3>
-  <div id="projects-list" class="grid"></div>
+        <body>
 
-  <h3 class="section-title" id="schemes">योजना व लाभार्थी माहिती</h3>
-  <div id="schemes-list" class="grid"></div>
+            <!-- navigationBar -->
+            <div class="navigationBar">
+                                <div class="navigationBarContent">
+                    <div class="containerWrapper">
+                        <nav role="navigation" class="navbar navbar-default">
+                            <div class="navbar-header">
+                                <a class="navbar-brand" href="index.php">
+                                    <div class="logoimg">
+                                        <img src="../Admin-Login/uploads/logo_images/1797605470_6b25485e6383e.png" alt="Logo">
+                                    </div>
+                                    <div class="logotext">
+                                        <h1>ग्रामपंचायत दारिस्ते</h1>
+                                        <p>ता. कणकवली जि. सिंधुदुर्ग</p>
+                                    </div>
+                                </a>
+                                <button type="button" data-target="#navbarCollapse" data-toggle="collapse" class="navbar-toggle">
+                                    <span class="sr-only">Toggle navigation</span>
+                                    <span class="icon-bar"></span>
+                                    <span class="icon-bar"></span>
+                                    <span class="icon-bar"></span>
+                                </button>
+                            </div>
 
-  <h3 class="section-title" id="about">आपले नेते व पदाधिकारी</h3>
-  <div id="leaders-list" class="grid"></div>
+                                                            <div id="navbarCollapse" class="collapse navbar-collapse">
+                                    <ul class="nav navbar-nav">
+                                        <li class="active"><a href="index.php">मुखपृष्ठ</a></li>
+                                        <li><a href="about.php">ग्रामपंचायतीबद्दल</a></li>
+                                        <li><a href="citizen-service.php">लोकसेवा</a></li>
+                                        <li><a href="project.php">विकासकामे</a></li>
+                                        <li><a href="schemes.php">योजना</a></li>
+                                        <li><a href="notice-board.php">नोटीस बोर्ड</a></li>
+                                        <li><a href="news-blogs.php">बातम्या</a></li>
+                                        <li><a href="photo-gallery.php">फोटो गॅलरी</a></li>
+                                        <li><a href="contact.php">संपर्क</a></li>
+                                        <li class="dropdown">
+                                            <a href="#" class="dropdown-toggle" data-toggle="dropdown">
+                                                <i class="fa fa-globe"></i> <b class="caret"></b>
+                                            </a>
+                                            <ul class="dropdown-menu">
+                                                <li><a href="?lang=mr">मराठी</a></li>
+                                                <li><a href="?lang=en">English</a></li>
+                                            </ul>
+                                        </li>
+                                    </ul>
+                                </div>
+                                                    </nav>
+                    </div>
+                </div>
+            </div>
 
-  <h3 class="section-title" id="grievance">ऑनलाइन तक्रार निवारण व फीडबॅक फॉर्म</h3>
-  <div class="card">
-    <form id="grievance-form" method="POST">
-      <input type="text" name="name" placeholder="तुमचे पूर्ण नाव" required />
-      <input type="tel" name="phone" placeholder="मोबाईल क्रमांक" required />
-      <textarea name="message" rows="4" placeholder="तुमची तक्रार किंवा सूचना येथे लिहा..." required></textarea>
-      <button type="submit">तक्रार / सूचना पाठवा</button>
-    </form>
-  </div>
-</div>
+                        <div class="ScrollingNews">
+                <div class="containerWrapper">
+                    <div class="row">
+                        <marquee scrollamount="5">
+                            मुख्यमंत्री समृध्द पंचायतराज अभियान 2.0 मध्ये आपल्या ग्रामपंचायतीने सहभाग घेतलेला आहे. • स्वच्छता व श्रमदान अभियानात सहभागी व्हा • आपला घरपट्टी पाणीपट्टी कर भरा • आपल्या घरासमोर किमान 2 झाडे लावा • आपला परिसर स्वच्छ ठेवा • पाण्याचा वापर जपून करा • स्वेच्छेने लोकवर्गणी देऊन सामाजिक कार्यात आपला सहभाग नोंदवा।                        </marquee>
+                    </div>
+                </div>
+            </div>
 
-<footer id="contact">
-  <p id="footer-ownership">ग्रामपंचायत कार्यालय | महाराष्ट्र शासन, ग्राम विकास विभाग</p>
-  <p id="footer-contact"></p>
-  <p style="margin-top:6px; opacity:0.8;">© २०२६ सर्व हक्क राखीव | मुख्यमंत्री समृद्ध पंचायतराज अभियान मार्गदर्शक तत्त्वांवर आधारित</p>
-</footer>
+            
+            <!-- Image Section -->
+            <div class="MainImageSlider">
+                <div class="owl-carousel" id="MainbannerSlider">
+                                                                        <div class="item">
+                                <img src="../Admin-Login/uploads/slider_images/20261218_203218_6b254afa2a6ea.jpeg"
+                                     alt="Banner Image" style="width: 100%; height: 400px; object-fit: cover;">
+                            </div>
+                                                    <div class="item">
+                                <img src="../Admin-Login/uploads/slider_images/20261216_221419_6b22bfe356c3f.jpeg"
+                                     alt="Banner Image" style="width: 100%; height: 400px; object-fit: cover;">
+                            </div>
+                                                            </div>
+            </div>
 
-<script>
-  let siteData = {}, projectsData = { projects: [] }, schemesData = { schemes: [] };
-  let lang = 'mr';
+            <!--panchyayat-section-->
+            <div class="panchyayat-section">
+                <div class="containerWrapper">
+                    <div class="heading" data-aos="fade-up" data-aos-duration="1500">
+                        <h1 style="color:white;">ग्रामपंचायत दारिस्ते</h1>
+                        <h4>या अधिकृत संकेतस्थळावर आपले स्वागत आहे</h4>
+                        <div class="text-center">
+                            <a class="btn btn-primary" href="about.php">ग्रामपंचायतीबद्दल</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
 
-  async function loadAllData() {
-    try {
-      const [sRes, pRes, scRes] = await Promise.all([
-        fetch('./data/site.json'),
-        fetch('./data/projects.json'),
-        fetch('./data/schemes.json')
-      ]);
-      siteData = await sRes.json();
-      projectsData = await pRes.json();
-      schemesData = await scRes.json();
-      render();
-    } catch (e) {
-      console.error('डेटा लोड करताना त्रुटी:', e);
-    }
-  }
+            <!--form-section-->
+            <div class="form-section">
+                <div class="containerWrapper">
+                    <div class="row topRow bannerRow">
 
-  function toggleLang() {
-    lang = lang === 'mr' ? 'en' : 'mr';
-    render();
-  }
+                        <div class="col-md-8">
+                            <h2>फोटो गॅलरी</h2>
+                            
+                            <div class="owl-carousel" id="bannerSlider">
+                                                                                                            <div class="item">
+                                            <a href="#" class="bannerImgBlock">
+                                                <div style="background:url('../Admin-Login/uploads/media/2026-12-18_20-58-03_6b255103400f7.jpeg'); background-size:cover; background-position:center;"></div>
+                                            </a>
+                                        </div>
+                                                                            <div class="item">
+                                            <a href="#" class="bannerImgBlock">
+                                                <div style="background:url('../Admin-Login/uploads/media/2026-12-18_20-48-30_6b254ec60fa3d.jpeg'); background-size:cover; background-position:center;"></div>
+                                            </a>
+                                        </div>
+                                                                            <div class="item">
+                                            <a href="#" class="bannerImgBlock">
+                                                <div style="background:url('../Admin-Login/uploads/media/2026-12-16_23-17-50_6b22cec6a9b0e.jpeg'); background-size:cover; background-position:center;"></div>
+                                            </a>
+                                        </div>
+                                                                            <div class="item">
+                                            <a href="#" class="bannerImgBlock">
+                                                <div style="background:url('../Admin-Login/uploads/media/20261216_232037_6b22cf6df0bf3.jpeg'); background-size:cover; background-position:center;"></div>
+                                            </a>
+                                        </div>
+                                                                            <div class="item">
+                                            <a href="#" class="bannerImgBlock">
+                                                <div style="background:url('../Admin-Login/uploads/media/20261216_212415_6b22b42713d08.jpeg'); background-size:cover; background-position:center;"></div>
+                                            </a>
+                                        </div>
+                                                                            <div class="item">
+                                            <a href="#" class="bannerImgBlock">
+                                                <div style="background:url('../Admin-Login/uploads/media/2026-12-16_21-12-11_6b22b153a9421.jpeg'); background-size:cover; background-position:center;"></div>
+                                            </a>
+                                        </div>
+                                                                            <div class="item">
+                                            <a href="#" class="bannerImgBlock">
+                                                <div style="background:url('../Admin-Login/uploads/media/2026-12-16_21-09-59_6b22b0cf2d374.jpeg'); background-size:cover; background-position:center;"></div>
+                                            </a>
+                                        </div>
+                                                                                                </div>
 
-  function render() {
-    document.getElementById('gp-name').textContent = lang === 'mr' ? siteData.gp_name_mr : siteData.gp_name_en;
-    document.getElementById('gp-slogan').textContent = lang === 'mr' ? siteData.slogan_mr : siteData.slogan_en;
-    document.getElementById('gp-address').textContent = siteData.address_mr;
-    document.getElementById('suvichar').textContent = siteData.suvichar_mr;
-    document.getElementById('grievance-form').action = siteData.formspree_url;
-    document.getElementById('footer-ownership').textContent = (lang === 'mr' ? siteData.gp_name_mr : siteData.gp_name_en) + " | " + siteData.address_mr;
-    document.getElementById('footer-contact').textContent = `संपर्क: ${siteData.phone} | ईमेल: ${siteData.email}`;
+                            <div class="text-center">
+                                <a class="btn btn-secondary" href="photo-gallery.php">सर्व फोटो पहा</a>
+                            </div>
 
-    const s = siteData.stats;
-    document.getElementById('stat-pop').textContent = s.population;
-    document.getElementById('stat-house').textContent = s.households;
-    document.getElementById('stat-lit').textContent = s.literacy;
-    document.getElementById('stat-wards').textContent = s.wards;
-    document.getElementById('stat-water-txt').textContent = s.water_coverage + '%';
-    document.getElementById('stat-water-bar').style.width = s.water_coverage + '%';
-    document.getElementById('stat-san-txt').textContent = s.sanitation_coverage + '%';
-    document.getElementById('stat-san-bar').style.width = s.sanitation_coverage + '%';
-    document.getElementById('stat-trees').textContent = s.trees_planted;
+                            <!-- =====================================
+                                 माननीय मंत्री व पदाधिकारी (OWL CAROUSEL)
+                            ===================================== -->
+                            
+                                                            <div class="minister-section">
+                                    <h2>माननीय मंत्री व पदाधिकारी</h2>
 
-    document.getElementById('announcements-list').innerHTML = (siteData.announcements || []).map(a => `
-      <div class="card searchable">
-        <small>${a.date}</small>
-        <p><strong>${lang === 'mr' ? a.title_mr : a.title_en}</strong></p>
-        ${a.link && a.link !== '#' ? `<a href="${a.link}" target="_blank" style="color:var(--secondary); font-size:0.85rem;">पहा / डाउनलोड करा</a>` : ''}
-      </div>
-    `).join('');
+                                    <div class="owl-carousel" id="ministerSlider">
+                                                                                    <div class="item">
+                                                <div class="minister-card">
+                                                    <div class="minister-image">
+                                                                                                                    <img src="Super-Login/uploads/ministers/min_1793726739_4537.png" alt="Minister">
+                                                                                                            </div>
+                                                    <h4>श्री. देवेंद्र फडणवीस</h4>
+                                                    <p>माननीय मुख्यमंत्री</p>
+                                                </div>
+                                            </div>
+                                                                                    <div class="item">
+                                                <div class="minister-card">
+                                                    <div class="minister-image">
+                                                                                                                    <img src="Super-Login/uploads/ministers/min_1793707849_5200.jpg" alt="Minister">
+                                                                                                            </div>
+                                                    <h4>श्रीमती सुनेत्रा अजित पवार</h4>
+                                                    <p>माननीय उपमुख्यमंत्री</p>
+                                                </div>
+                                            </div>
+                                                                                    <div class="item">
+                                                <div class="minister-card">
+                                                    <div class="minister-image">
+                                                                                                                    <img src="Super-Login/uploads/ministers/min_1793702897_4201.jpeg" alt="Minister">
+                                                                                                            </div>
+                                                    <h4>श्री.  एकनाथ शिंदे</h4>
+                                                    <p>माननीय उपमुख्यमंत्री</p>
+                                                </div>
+                                            </div>
+                                                                                    <div class="item">
+                                                <div class="minister-card">
+                                                    <div class="minister-image">
+                                                                                                                    <img src="Super-Login/uploads/ministers/min_1793707969_1986.png" alt="Minister">
+                                                                                                            </div>
+                                                    <h4>श्री. जयकुमार गोरे</h4>
+                                                    <p>माननीय मंत्री ग्रामविकास विभाग</p>
+                                                </div>
+                                            </div>
+                                                                                    <div class="item">
+                                                <div class="minister-card">
+                                                    <div class="minister-image">
+                                                                                                                    <img src="Super-Login/uploads/ministers/min_1793708126_6204.png" alt="Minister">
+                                                                                                            </div>
+                                                    <h4>श्री. योगेश कदम</h4>
+                                                    <p>माननीय राज्यमंत्री ग्रामविकास विभाग</p>
+                                                </div>
+                                            </div>
+                                                                                    <div class="item">
+                                                <div class="minister-card">
+                                                    <div class="minister-image">
+                                                                                                                    <img src="Super-Login/uploads/ministers/min_1793708176_8261.png" alt="Minister">
+                                                                                                            </div>
+                                                    <h4>डॉ. चंद्रकांत पुलकुंडवार</h4>
+                                                    <p>माननीय प्रधान सचिव ग्रामविकास विभाग</p>
+                                                </div>
+                                            </div>
+                                                                            </div>
+                                </div>
+                            
+                            <!-- =====================================
+                                 जिल्हा व तालुका पदाधिकारी (OWL CAROUSEL)
+                            ===================================== -->
+                            
+                                                            <div class="minister-section">
+                                    <h2>जिल्हा व तालुका पदाधिकारी</h2>
 
-    document.getElementById('projects-list').innerHTML = (projectsData.projects || []).map(p => `
-      <div class="card searchable">
-        ${p.image ? `<img src=".${p.image}" class="project-img" alt="${p.title_mr}" />` : ''}
-        <span class="badge">${p.category} | ${p.year}</span>
-        <h4>${lang === 'mr' ? p.title_mr : p.title_en}</h4>
-        <p><strong>खर्च:</strong> ${p.cost}</p>
-        <p style="font-size:0.9rem; margin-top:4px;">${p.impact_mr}</p>
-      </div>
-    `).join('');
+                                    <div class="owl-carousel" id="districtSlider">
+                                                                                    <div class="item">
+                                                <div class="minister-card">
+                                                    <div class="minister-image">
+                                                                                                                    <img src="Admin-Login/uploads/district_officers/do_1797440523_6356.jpeg" alt="Photo">
+                                                                                                            </div>
+                                                    <h4>नितेश राणे</h4>
+                                                    <p>मा. पालकमंत्री</p>
+                                                </div>
+                                            </div>
+                                                                            </div>
+                                </div>
+                            
+                            <!-- =====================================
+                                 ग्रामपंचायत पदाधिकारी आणि कर्मचारी (OWL CAROUSEL)
+                            ===================================== -->
+                            
+                                                            <div class="minister-section">
+                                    <h2>ग्रामपंचायत पदाधिकारी आणि कर्मचारी</h2>
 
-    document.getElementById('schemes-list').innerHTML = (schemesData.schemes || []).map(sc => `
-      <div class="card searchable">
-        <span class="badge">लाभार्थी: ${sc.beneficiaries_count}</span>
-        <h4>${lang === 'mr' ? sc.name_mr : sc.name_en}</h4>
-        <p style="font-size:0.9rem; margin-top:4px;"><strong>पात्रता:</strong> ${sc.eligibility_mr}</p>
-        <p style="font-size:0.9rem;"><strong>कागदपत्रे:</strong> ${sc.documents_mr}</p>
-      </div>
-    `).join('');
+                                    <div class="owl-carousel" id="gpStaffSlider">
+                                                                                    <div class="item">
+                                                <div class="minister-card">
+                                                    <div class="minister-image">
+                                                                                                                    <img src="Admin-Login/uploads/pad_adhikari/2026-12-16_15-44-17_Sanika Gaonkar Sarpanch20261214_13125633.jpg.jpeg" alt="Photo">
+                                                                                                            </div>
+                                                    <h4>श्रीम.सानिका संजय गावकर</h4>
+                                                    <p><a class="btn btn-primary" style="font-size:12px;margin-top: 10px;">सरपंच</a></p>
+                                                                                                            <p class="person-meta">वार्ड क्र. : थेट निवड</p>
+                                                                                                                                                                <p class="person-meta"><i class="fa fa-phone"></i> 9405613484</p>
+                                                                                                                                                                <p class="person-meta"><i class="fa fa-window-maximize"></i> निवड : 29-12-2022</p>
+                                                                                                    </div>
+                                            </div>
+                                                                                    <div class="item">
+                                                <div class="minister-card">
+                                                    <div class="minister-image">
+                                                                                                                    <img src="Admin-Login/uploads/pad_adhikari/2026-12-16_15-47-10_Sanjay Sawant Upsarpanch20261214_13112869.jpg.jpeg" alt="Photo">
+                                                                                                            </div>
+                                                    <h4>श्री.संजय मनोहर सावंत</h4>
+                                                    <p><a class="btn btn-primary" style="font-size:12px;margin-top: 10px;">उपसरपंच</a></p>
+                                                                                                            <p class="person-meta">वार्ड क्र. : 3</p>
+                                                                                                                                                                <p class="person-meta"><i class="fa fa-phone"></i> 9421148114</p>
+                                                                                                                                                                <p class="person-meta"><i class="fa fa-window-maximize"></i> निवड : 29-12-2022</p>
+                                                                                                    </div>
+                                            </div>
+                                                                                    <div class="item">
+                                                <div class="minister-card">
+                                                    <div class="minister-image">
+                                                                                                                    <img src="Admin-Login/uploads/karmachari/2026-12-16_22-33-51_20260301_183556.jpg" alt="Photo">
+                                                                                                            </div>
+                                                    <h4>श्री.शशिकांत शांताराम तांबे</h4>
+                                                    <p><a class="btn btn-primary" style="font-size:12px;margin-top: 10px;">ग्रामपंचायत अधिकारी</a></p>
+                                                                                                                                                                <p class="person-meta"><i class="fa fa-phone"></i> 9421566864</p>
+                                                                                                                                                                <p class="person-meta"><i class="fa fa-window-maximize"></i> नियुक्ती : 31-03-2006</p>
+                                                                                                    </div>
+                                            </div>
+                                                                            </div>
 
-    document.getElementById('leaders-list').innerHTML = (siteData.leaders || []).map(l => `
-      <div class="card searchable">
-        ${l.photo ? `<img src=".${l.photo}" class="leader-img" alt="${l.name_mr}" />` : ''}
-        <p><strong>${l.name_mr}</strong></p>
-        <p>${l.role_mr}</p>
-        <small>मो.: ${l.phone}</small>
-      </div>
-    `).join('');
-  }
+                                    <div class="text-center" style="margin-top:15px;">
+                                        <a class="btn btn-secondary" href="about.php">सर्व पहा</a>
+                                    </div>
+                                </div>
+                            
+                            <style>
+                                .minister-section {
+                                    padding: 30px 15px;
+                                    margin: 25px 0;
+                                    background: #f5f5f5;
+                                }
+                                .minister-section h2 {
+                                    margin-bottom: 25px;
+                                    font-weight: 600;
+                                }
+                                #ministerSlider .item,
+                                #districtSlider .item,
+                                #gpStaffSlider .item {
+                                    padding: 0 10px;
+                                }
+                                .minister-card {
+                                    padding: 15px;
+                                    text-align: center;
+                                    background: #fff;
+                                    border-radius: 10px;
+                                    box-shadow: 0 2px 8px rgba(0,0,0,.12);
+                                }
+                                .minister-image {
+                                    width: 110px;
+                                    height: 140px;
+                                    margin: 0 auto 12px;
+                                    overflow: hidden;
+                                    border-radius: 14%;
+                                    background: #eee;
+                                    display: flex;
+                                    align-items: center;
+                                    justify-content: center;
+                                }
+                                .minister-image img {
+                                    width: 100%;
+                                    height: 100%;
+                                    object-fit: cover;
+                                }
+                                .minister-card h4 {
+                                    font-size: 16px;
+                                    font-weight: 600;
+                                    margin: -9px 0 5px;
+                                    color: #000;
+                                }
+                                .minister-card p {
+                                    font-size: 12px;
+                                    margin: 0 0 4px;
+                                }
+                                .minister-card .person-meta {
+                                    font-size: 13px;
+                                    color: #333;
+                                }
+                            </style>
 
-  function filterContent() {
-    const q = document.getElementById('searchInput').value.toLowerCase();
-    document.querySelectorAll('.searchable').forEach(el => {
-      el.style.display = el.textContent.toLowerCase().includes(q) ? '' : 'none';
-    });
-  }
+                            
+                                                            <div class="village-about-section" style="padding: 0px 20px 20px 0px;" data-aos="fade-up" data-aos-duration="1500">
+                                    <h2>गावाबद्दल (माहिती/इतिहास)</h2>
 
-  loadAllData();
-</script>
+                                    <p id="villageAboutText" class="village-about-text">
+                                        हे गाव निसर्गाच्या सानिध्यात असून तालुका मुख्यालयापासून ( 20) किमीवर आहे. गावाची लोकसंख्या ( 1035) इतकी आहे. गावात विविध जाती- धर्माची लोक गुण्यागोविंदाने राहतात. गावात विविध सण उत्सव आनंदाने साजरे केले जातात. येथील प्रमुख व्यवसाय शेती हा असून, त्यासोबतच दुग्धव्यवसाय, पशूपालन, इत्यादी व्यवसायही केले जातात. भात, भुईमुग  ही पिके प्रामुख्याने घेतली जातात. <br />
+                           गावामध्ये  एकूण २६२ कुटुंबे राहतात. २०११ च्या जनगणनेनुसार, दरिस्ते गावाची लोकसंख्या १०३५ इतकी असून, त्यापैकी ५११ पुरुष आणि ५२४ स्त्रिया आहेत.<br />
+दरिस्ते गावात ० ते ६ वयोगटातील मुलांची संख्या ८१ आहे, जी गावाच्या एकूण लोकसंख्येच्या ७.८३% इतकी आहे. दरिस्ते गावाचे सरासरी लिंग गुणोत्तर (sex ratio) १०२५ आहे, जे महाराष्ट्र राज्याच्या ९२९ या सरासरीपेक्षा अधिक आहे. जनगणनेनुसार, दरिस्ते गावातील बाल लिंग गुणोत्तर ७६१ आहे, जे महाराष्ट्राच्या ८९४ या सरासरीपेक्षा कमी आहे.<br />
+महाराष्ट्र राज्याच्या तुलनेत दरिस्ते गावातील साक्षरतेचे प्रमाण अधिक आहे. २०११ मध्ये, दरिस्ते गावातील साक्षरतेचे प्रमाण ८२.६०% होते, तर महाराष्ट्र राज्याचे साक्षरतेचे प्रमाण ८२.३४% होते. दरिस्ते गावात पुरुषांचे साक्षरतेचे प्रमाण ९०.३२% आणि स्त्रियांचे साक्षरतेचे प्रमाण ७५.२६% आहे.<br />
+भारतीय राज्यघटना आणि पंचायत राज कायद्यानुसार, दरिस्ते गावाचा कारभार सरपंच (गावप्रमुख) पाहतात, जे गावाचे निवडून आलेले प्रतिनिधी असतात.                                    </p>
 
-</body>
-</html>
+                                    <a href="javascript:void(0)" id="villageAboutBtn" class="village-about-btn" style="display:none;">आणखी वाचा</a>
+                                </div>
+
+                                <style>
+                                    .village-about-text {
+                                        font-size: 15px;
+                                        line-height: 1.7;
+                                        text-align: justify;
+                                        display: -webkit-box;
+                                        -webkit-line-clamp: 5; /* show 5 lines by default */
+                                        -webkit-box-orient: vertical;
+                                        overflow: hidden;
+                                    }
+                                    .village-about-text.expanded {
+                                        display: block;
+                                        -webkit-line-clamp: unset;
+                                        overflow: visible;
+                                    }
+                                    .village-about-btn {
+                                        color: #d80072;
+                                        font-weight: 600;
+                                        cursor: pointer;
+                                    }
+                                </style>
+
+                                <script>
+                                    window.addEventListener('load', function () {
+                                    var text = document.getElementById('villageAboutText');
+                                    var btn = document.getElementById('villageAboutBtn');
+                                    if (!text || !btn) return;
+                                    // show the button only if the text is longer than 5 lines
+                                    if (text.scrollHeight > text.clientHeight + 2) {
+                                    btn.style.display = 'inline-block';
+                                    }
+
+                                    btn.addEventListener('click', function () {
+                                    text.classList.toggle('expanded');
+                                    btn.textContent = text.classList.contains('expanded') ? 'कमी वाचा' : 'आणखी वाचा';
+                                    });
+                                    });
+                                </script>
+                            
+                            <div class="seva-section">
+                                <h2>लोकसेवा</h2>
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="second-section-box">
+                                            <div class="square-box">
+                                                <div class="bg-primary/10 p-3 rounded-lg group-hover:bg-primary group-hover:text-primary-foreground transition-colors">
+                                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-file-text w-6 h-6">
+                                                    <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"></path>
+                                                    <path d="M14 2v4a2 2 0 0 0 2 2h4"></path>
+                                                    <path d="M10 9H8"></path>
+                                                    <path d="M16 13H8"></path>
+                                                    <path d="M16 17H8"></path>
+                                                    </svg>
+                                                </div>
+                                            </div>
+                                            <div class="second-section-text">
+                                                <h5><b>जन्म प्रमाणपत्र</b></h5>
+                                                <p>गावाच्या हद्दीत जन्म झाला असल्यास २१ दिवसांच्या आत जन्म नोंदणी केली जाते व प्रमाणपत्र दिले जाते.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="second-section-box">
+                                            <div class="square-box">
+                                                <div class="bg-primary/10 p-3 rounded-lg group-hover:bg-primary group-hover:text-primary-foreground transition-colors">
+                                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-file-text w-6 h-6">
+                                                    <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"></path>
+                                                    <path d="M14 2v4a2 2 0 0 0 2 2h4"></path>
+                                                    <path d="M10 9H8"></path>
+                                                    <path d="M16 13H8"></path>
+                                                    <path d="M16 17H8"></path>
+                                                    </svg>
+                                                </div>
+                                            </div>
+                                            <div class="second-section-text">
+                                                <h5><b>मृत्यू प्रमाणपत्र </b></h5>
+                                                <p>गावाच्या हद्दीत मृत्यू झाला असल्यास २१ दिवसांच्या आत मृत्यू नोंदणी केली जाते व प्रमाणपत्र दिले जाते. </p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="text-center">
+                                    <a class="btn btn-secondary" href="citizen-service.php">सर्व पहा</a>
+                                </div>
+                            </div>
+
+                            <!-- बातम्या -->
+                            
+                            <div class="blog-section">
+                                <h2>बातम्या</h2>
+                                <div class="row">
+
+                                                                                                                        
+                                            <div class="col-sm-4">
+                                                <div class="blog1">
+                                                                                                            <img src="../Admin-Login/uploads/news_images/1797688561_3b20000b.jpg" alt="image">
+                                                    
+                                                    <div class="blog2">
+                                                        <h5 style="font-size: 18px;font-weight: 600;color:#c92845fc">दारिस्ते येथे ‘मुख्यमंत्री समृद्ध पंचायतराज अभियान २०२६-२७’ चा शुभारंभ</h5>
+                                                        18-12-2026
+                                                        <h4 style="font-size: 14px;"><b>सिंधुदुर्ग संवाद</b></h4>
+
+                                                        <p style="font-size: 16px;">
+                                                            <p dir="ltr" data-path-to-node="3,0" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-left: 0px !important; margin-right: 0px !important;">सिंधुदुर्ग संवाद | कणकवली आवृत्ती | शुक्रवार, दि. १८ डिसेंबर २०२६दारिस्ते येथे ‘मुख्यमंत्री समृद्ध पंचायतराज अभियान २०२६-२७’ चा शुभारंभलोकसहभागातून गाव समृद्ध करण्याचा निर्धारकणकवली, दि. १८ डिसेंबर (प...</p>                                                        </p>
+
+                                                        <br>
+
+                                                        <div class="text-center">
+                                                            <a class="btn btn-primary" href="blogs-single.php?id=170">वाचा</a>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                                                                    
+                                            <div class="col-sm-4">
+                                                <div class="blog1">
+                                                                                                            <img src="../Admin-Login/uploads/news_images/1797435309_289f4a90.jpg" alt="image">
+                                                    
+                                                    <div class="blog2">
+                                                        <h5 style="font-size: 18px;font-weight: 600;color:#c92845fc">दारिस्ते पाणंद रस्ता भूमिपूजन दिनांक 4.12.2026</h5>
+                                                        04-12-2026
+                                                        <h4 style="font-size: 14px;"><b>eप्रहार</b></h4>
+
+                                                        <p style="font-size: 16px;">
+                                                            <p dir="ltr" data-path-to-node="1,0,0">संदर्भ: दैनिक प्रहार (सिंधुदुर्ग आवृत्ती), ५ डिसेंबर २०२६, पान क्र. ३.शुभारंभ: पालकमंत्री ना. नितेश राणे यांच्या हस्ते कणकवली येथे दारिस्ते मुख्य रस्ता ते येडोबाची राय, हर्डी या रस्त्याच्या कामाचे भूम...</p>                                                        </p>
+
+                                                        <br>
+
+                                                        <div class="text-center">
+                                                            <a class="btn btn-primary" href="blogs-single.php?id=169">वाचा</a>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                                                                                            </div>
+
+                                <div class="text-center">
+                                    <a class="btn btn-secondary" href="news-blogs.php">सर्व पहा</a>
+                                </div>
+                            </div>
+                            <!-- end बातम्या -->
+                        </div>
+
+                        <div class="col-md-4 col-xs-12">
+
+
+                            <!-- =====================================
+                                 सूचना फलक - AUTO UP SCROLL
+                            ===================================== -->
+
+                            
+                            <div class="suchna-text">
+
+                                <h4>
+                                    <i class="fa fa-bell" aria-hidden="true" style="color: white;"></i>
+                                    <b>सूचना फलक</b>
+                                </h4>
+
+                                
+                                    <div class="suchna-scroll-wrapper">
+
+                                        <div class="suchna-scroll-track
+                                        "
+                                             >
+
+                                            
+                                                <div class="suchna-scroll-group">
+
+                                                    
+<a href="notice-board.php">
+                                                        <div class="suchna-card">
+
+                                                            <!--                                                            <div class="suchna-icon">
+                                                                                                                            <i class="fa fa-bell"></i>
+                                                                                                                        </div>-->
+
+                                                            <div class="suchna-content">
+
+                                                                <h5>
+                                                                    मुख्यमंत्री समृद्ध पंचायत राज अभियान 2.O  श्रमदानातून वनराई बंधारा स्थळ नळयोजना दिनांक 19/12/2026 विहिरीजवळ गावकरवाडी                                                                </h5>
+
+                                                                <span class="suchna-date">
+                                                                    18-12-2026                                                                </span>
+
+                                                            </div>
+
+                                                        </div>
+</a>
+                                                    
+<a href="notice-board.php">
+                                                        <div class="suchna-card">
+
+                                                            <!--                                                            <div class="suchna-icon">
+                                                                                                                            <i class="fa fa-bell"></i>
+                                                                                                                        </div>-->
+
+                                                            <div class="suchna-content">
+
+                                                                <h5>
+                                                                    मुख्यमंत्री समृद्ध पंचायत राज अभियान शुभारंभ दिनांक 18 डिसेंबर 2026 प्रमुख उपस्थिती . मा. संदेशजी सावंत जिल्हा परिषद सदस्य जि प सिंधुदुर्ग.                                                                 </h5>
+
+                                                                <span class="suchna-date">
+                                                                    18-12-2026                                                                </span>
+
+                                                            </div>
+
+                                                        </div>
+</a>
+                                                    
+                                                </div>
+
+                                            
+                                        </div>
+
+                                    </div>
+
+                                    <div class="text-center suchna-view-all">
+                                        <a class="btn btn-primary" href="notice-board.php">
+                                            सर्व पहा
+                                        </a>
+                                    </div>
+
+                                
+                            </div>
+
+                            <style>
+
+                                /* =====================================
+                                   SUCHNA FALAK - IMPROVED CARD DESIGN
+                                ===================================== */
+
+                                .suchna-text {
+                                    width: 100%;
+                                    overflow: hidden;
+                                    margin-bottom: 27px;
+                                    color: #c8a233;
+                                    background-color: #083763;
+                                }
+
+                                .suchna-text h4 {
+                                    text-align: center;
+                                    margin-bottom: 20px;
+                                }
+
+                                /* Visible scrolling area */
+                                .suchna-scroll-wrapper {
+                                    height: 342px;
+                                    overflow: hidden;
+                                    position: relative;
+                                    width: 100%;
+                                }
+
+                                /* Scrolling track */
+                                .suchna-scroll-track {
+                                    display: flex;
+                                    flex-direction: column;
+                                    width: 100%;
+                                }
+
+                                .suchna-scroll-group {
+                                    display: flex;
+                                    flex-direction: column;
+                                    gap: 15px;
+                                    flex-shrink: 0;
+                                    width: 100%;
+                                }
+
+                                /* Animation */
+                                .suchna-scroll-track.is-scrolling {
+                                    animation: suchnaUpScroll var(--scroll-duration) linear infinite;
+                                }
+
+                                .suchna-scroll-wrapper:hover .suchna-scroll-track {
+                                    animation-play-state: paused;
+                                }
+
+                                /* Notice Card */
+                                .suchna-card {
+                                    width: 100%;
+                                    height: 104px;
+                                    min-height: 104px;
+                                    box-sizing: border-box;
+
+                                    display: flex;
+                                    align-items: center;
+
+                                    background: #ffffff;
+                                    border-radius: 10px;
+
+                                    padding: 12px 15px;
+                                    margin: 0;
+
+                                    box-shadow: 0 3px 12px rgba(0,0,0,0.10);
+                                    overflow: hidden;
+                                }
+
+                                /* Bell Icon */
+                                .suchna-icon {
+                                    width: 65px;
+                                    min-width: 65px;
+                                    height: 65px;
+
+                                    border-radius: 50%;
+                                    background: #f5f5f5;
+
+                                    display: flex;
+                                    align-items: center;
+                                    justify-content: center;
+
+                                    margin-right: 15px;
+                                }
+
+                                .suchna-icon i {
+                                    font-size: 25px;
+                                    color: #1687d9;
+                                }
+
+                                /* Notice Content */
+                                .suchna-content {
+                                    flex: 1;
+                                    min-width: 0;
+                                    height: 100%;
+
+                                    display: flex;
+                                    flex-direction: column;
+                                    justify-content: center;
+                                    align-items: stretch;
+
+                                    gap: 6px;
+                                    overflow: hidden;
+                                }
+
+                                /* Notice Name */
+                                .suchna-content h5 {
+                                    font-size: 14px !important;
+                                    font-weight: 600 !important;
+                                    color: #222 !important;
+
+                                    text-align: left !important;
+                                    line-height: 1.4 !important;
+
+                                    margin: 0 !important;
+                                    padding: 0 !important;
+
+                                    display: -webkit-box;
+                                    -webkit-line-clamp: 2;
+                                    -webkit-box-orient: vertical;
+
+                                    overflow: hidden;
+                                    text-overflow: ellipsis;
+
+                                    overflow-wrap: anywhere;
+                                }
+
+                                /* Notice Date */
+                                .suchna-date {
+                                    display: block;
+                                    width: 100%;
+
+                                    font-size: 12px;
+                                    color: #888;
+
+                                    text-align: right;
+                                    line-height: 1.3;
+
+                                    flex-shrink: 0;
+                                }
+
+                                /* View All Button */
+                                .suchna-view-all {
+                                    margin-top: 15px;
+                                }
+
+                                /* Upward Scrolling */
+                                @keyframes suchnaUpScroll {
+                                    from {
+                                        transform: translateY(0);
+                                    }
+
+                                    to {
+                                        transform: translateY(-50%);
+                                    }
+                                }
+
+                                /* Mobile */
+                                @media (max-width: 767px) {
+
+                                    .suchna-scroll-wrapper {
+                                        height: 342px;
+                                    }
+
+                                    .suchna-card {
+                                        padding: 10px;
+                                    }
+
+                                    .suchna-icon {
+                                        width: 50px;
+                                        min-width: 50px;
+                                        height: 50px;
+                                        margin-right: 10px;
+                                    }
+
+                                    .suchna-icon i {
+                                        font-size: 20px;
+                                    }
+
+                                    .suchna-content h5 {
+                                        font-size: 13px !important;
+                                    }
+
+                                    .suchna-date {
+                                        font-size: 11px;
+                                    }
+                                }
+
+                                /* Space between individual notice cards */
+                                .suchna-scroll-group {
+                                    display: flex !important;
+                                    flex-direction: column !important;
+                                    gap: 15px !important;
+                                    padding-bottom: 15px;
+                                }
+
+                                /* Keep each card separated */
+                                .suchna-scroll-group .suchna-card {
+                                    margin-bottom: 0 !important;
+                                    flex-shrink: 0;
+                                    width: 100%;
+                                }
+
+                                /* Ensure proper card spacing */
+                                .suchna-scroll-wrapper {
+                                    overflow: hidden;
+                                }
+                            </style>
+                            <!-- End सूचना फलक -->
+
+
+
+                            <!-- =====================================
+                                 शासकीय योजना SECTION
+                            ===================================== -->
+
+                            <div class="info-custom-section yojna-custom-section">
+
+                                <h4 class="info-section-title">
+                                    <i class="fa fa-landmark"></i>
+                                    शासकीय योजना
+                                </h4>
+
+                                <div class="info-inner-card">
+
+                                    <div class="info-item">
+                                        <div class="info-icon">
+                                            <i class="fa fa-user"></i>
+                                        </div>
+
+                                        <div class="info-item-content">
+                                            <h5>वैयक्तिक लाभाच्या योजना</h5>
+                                        </div>
+
+                                        <i class="fa fa-angle-right info-arrow"></i>
+                                    </div>
+
+                                    <div class="info-item">
+                                        <div class="info-icon">
+                                            <i class="fa fa-building"></i>
+                                        </div>
+
+                                        <div class="info-item-content">
+                                            <h5>सार्वजनिक विकासाच्या योजना</h5>
+                                        </div>
+
+                                        <i class="fa fa-angle-right info-arrow"></i>
+                                    </div>
+
+                                </div>
+
+                                <div class="info-view-all">
+                                    <a href="schemes.php" class="info-btn">
+                                        सर्व पहा <i class="fa fa-arrow-right"></i>
+                                    </a>
+                                </div>
+
+                            </div>
+
+
+                            <!-- =====================================
+                                 संपर्क माहिती SECTION
+                            ===================================== -->
+
+                            <div class="info-custom-section contact-custom-section">
+
+                                <h4 class="info-section-title">
+                                    <i class="fa fa-address-card"></i>
+                                    संपर्क माहिती
+                                </h4>
+
+                                <div class="info-inner-card">
+
+                                    <div class="info-item">
+                                        <div class="info-icon">
+                                            <i class="fa fa-landmark"></i>
+                                        </div>
+
+                                        <div class="info-item-content">
+                                            <span>ग्रामपंचायत</span>
+                                            <h5>
+                                                दारिस्ते                                            </h5>
+                                        </div>
+                                    </div>
+
+                                    <div class="info-item">
+                                        <div class="info-icon">
+                                            <i class="fa fa-map"></i>
+                                        </div>
+
+                                        <div class="info-item-content">
+                                            <span>तालुका</span>
+                                            <h5>
+                                                कणकवली                                            </h5>
+                                        </div>
+                                    </div>
+
+                                    <div class="info-item">
+                                        <div class="info-icon">
+                                            <i class="fa fa-map-marker"></i>
+                                        </div>
+
+                                        <div class="info-item-content">
+                                            <span>जिल्हा</span>
+                                            <h5>
+                                                सिंधुदुर्ग                                            </h5>
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                                <div class="info-view-all">
+                                    <a href="contact.php" class="info-btn">
+                                        सर्व पहा <i class="fa fa-arrow-right"></i>
+                                    </a>
+                                </div>
+
+                                <style>
+                                    /* =====================================
+                                       GOVERNMENT SCHEME & CONTACT DESIGN
+                                    ===================================== */
+
+                                    .info-custom-section {
+                                        width: 100%;
+                                        background: #D8E1F2;
+                                        border: 1px solid #aaa0ff;
+                                        border-radius: 12px;
+                                        padding: 20px 12px;
+                                        margin-bottom: 25px;
+                                        box-sizing: border-box;
+                                    }
+
+                                    /* Section Heading */
+                                    .info-section-title {
+                                        text-align: center;
+                                        color: #003b70;
+                                        font-size: 23px;
+                                        font-weight: 700;
+                                        margin: 5px 0 20px;
+                                    }
+
+                                    .info-section-title i {
+                                        margin-right: 7px;
+                                        font-size: 22px;
+                                    }
+
+                                    /* Inner White Card */
+                                    .info-inner-card {
+                                        background: #fff;
+                                        border-radius: 11px;
+                                        padding: 5px 15px;
+                                        box-shadow: 0 3px 10px rgba(0,0,0,0.07);
+                                    }
+
+                                    /* Individual Information Row */
+                                    .info-item {
+                                        display: flex;
+                                        align-items: center;
+                                        gap: 13px;
+                                        padding: 13px 0;
+                                        min-height: 75px;
+                                        box-sizing: border-box;
+                                    }
+
+                                    .info-item + .info-item {
+                                        border-top: 1px solid #eeeeee;
+                                    }
+
+                                    /* Icon Circle */
+                                    .info-icon {
+                                        width: 48px;
+                                        min-width: 48px;
+                                        height: 48px;
+                                        border-radius: 50%;
+                                        background: #f1f4f8;
+
+                                        display: flex;
+                                        align-items: center;
+                                        justify-content: center;
+                                    }
+
+                                    .info-icon i {
+                                        color: #1687d9;
+                                        font-size: 21px;
+                                    }
+
+                                    /* Text */
+                                    .info-item-content {
+                                        flex: 1;
+                                        min-width: 0;
+                                    }
+
+                                    .info-item-content span {
+                                        display: block;
+                                        font-size: 12px;
+                                        color: #888;
+                                        margin-bottom: 4px;
+                                    }
+
+                                    .info-item-content h5 {
+                                        font-size: 14px;
+                                        font-weight: 600;
+                                        color: #292929;
+                                        margin: 0;
+                                        line-height: 1.5;
+                                        overflow-wrap: anywhere;
+                                    }
+
+                                    /* Right Arrow */
+                                    .info-arrow {
+                                        color: #1687d9;
+                                        font-size: 19px;
+                                    }
+
+                                    /* View All Button */
+                                    .info-view-all {
+                                        text-align: center;
+                                        margin-top: 18px;
+                                    }
+
+                                    .info-btn {
+                                        display: inline-flex;
+                                        align-items: center;
+                                        justify-content: center;
+                                        gap: 9px;
+
+                                        background: #fff;
+                                        color: #003b70 !important;
+
+                                        border: 1px solid #aaa0ff;
+                                        border-radius: 30px;
+
+                                        padding: 10px 30px;
+                                        font-size: 15px;
+                                        font-weight: 600;
+
+                                        text-decoration: none !important;
+                                        transition: all 0.3s ease;
+                                    }
+
+                                    .info-btn:hover {
+                                        background: #003b70;
+                                        color: #fff !important;
+                                        border-color: #003b70;
+                                    }
+
+                                    /* Mobile Responsive */
+                                    @media (max-width: 767px) {
+
+                                        .info-custom-section {
+                                            padding: 15px 10px;
+                                            margin-bottom: 20px;
+                                        }
+
+                                        .info-section-title {
+                                            font-size: 20px;
+                                            margin-bottom: 15px;
+                                        }
+
+                                        .info-icon {
+                                            width: 43px;
+                                            min-width: 43px;
+                                            height: 43px;
+                                        }
+
+                                        .info-icon i {
+                                            font-size: 18px;
+                                        }
+
+                                        .info-item {
+                                            gap: 10px;
+                                            padding: 12px 0;
+                                            min-height: 68px;
+                                        }
+
+                                        .info-item-content h5 {
+                                            font-size: 13px;
+                                        }
+
+                                        .info-btn {
+                                            padding: 9px 25px;
+                                            font-size: 14px;
+                                        }
+                                    }
+                                </style>
+                            </div>
+
+
+                            <!-- लाईव्ह हवामान -->
+                                                        <div class="weatherblock">
+                                <h4 style="color: #003366;"><b>लाईव्ह हवामान</b></h4>
+                                <iframe src="https://api.wo-cloud.com/content/widget/?geoObjectKey=10808981&language=en&region=IN&timeFormat=HH:mm&windUnit=kmh&systemOfMeasurement=metric&temperatureUnit=celsius" name="CW2" scrolling="no" width="290" height="318" frameborder="0" style="border: 1px solid #10658E;border-radius: 8px"></iframe>                            </div>
+
+                            <!-- लेटेस्ट व्हिडिओ (photo-gallery -> व्हिडिओ गॅलरी, latest 1) -->
+                                                        <div class="latest-video-block">
+                                <h4 style="color: #003366;"><b>व्हिडिओ गॅलरी</b></h4>
+
+                                                                    <div class="latest-video-wrap">
+                                        <iframe
+                                            src="https://www.youtube.com/embed/aFF1lAeecyU"
+                                            title="अभियान गीत"
+                                            frameborder="0"
+                                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                            allowfullscreen>
+                                        </iframe>
+                                    </div>
+                                                                            <p class="latest-video-title">अभियान गीत</p>
+                                    
+                                    <div class="text-center">
+                                        <a class="btn btn-primary" href="photo-gallery.php">सर्व पहा</a>
+                                    </div>
+                                                            </div>
+
+                            <style>
+                                .latest-video-block {
+                                    margin-top: 20px;
+                                    padding: 15px;
+                                    background: #fff;
+                                    border-radius: 10px;
+                                    box-shadow: 0 2px 8px rgba(0,0,0,.12);
+                                }
+                                .latest-video-wrap {
+                                    position: relative;
+                                    width: 100%;
+                                    padding-bottom: 56.25%; /* 16:9 */
+                                    height: 0;
+                                    overflow: hidden;
+                                    border-radius: 8px;
+                                    background: #000;
+                                }
+                                .latest-video-wrap iframe {
+                                    position: absolute;
+                                    top: 0;
+                                    left: 0;
+                                    width: 100%;
+                                    height: 100%;
+                                    border: 0;
+                                }
+                                .latest-video-title {
+                                    font-size: 14px;
+                                    font-weight: 600;
+                                    margin: 10px 0;
+                                    color: #333;
+                                }
+                            </style>
+
+                        </div>
+                    </div>
+                </div>
+
+                <div class="space10"></div>
+
+                <!-- विकासकामे -->
+                                <div class="project-section">
+                    <div class="containerWrapper">
+                        <h2>विकासकामे</h2>
+                        <div class="row">
+                                                                <div class="col-md-3 col-sm-6">
+                                        <div class="projectblock">
+                                                                                            <img src="../Admin-Login/uploads/purn_photos/1797406798_work_photo.jpeg" alt="project-image">
+                                            
+                                            <div class="vikasametex">
+                                                <ul>
+                                                    <li>कामाचे नावः शिवडाव दारीस्ते मुख्य रस्ता ते नमसवाडी पर्यंत जाणारा रस्ता खडीकरण य डांबरीकरण नूतनीकरण करणे.</li>
+                                                    <li>योजना: जनसुविधा </li>
+                                                    <li>वर्षः 2025-26 </li>
+                                                    <li>ठिकाणः दारीस्ते नमसवाडी</li>
+                                                    <li>अधिक माहिती : अ प रक्कम-  6.99 लाख </li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                                                        <div class="col-md-3 col-sm-6">
+                                        <div class="projectblock">
+                                                                                            <img src="../Admin-Login/uploads/purn_photos/1797407106_work_photo.jpeg" alt="project-image">
+                                            
+                                            <div class="vikasametex">
+                                                <ul>
+                                                    <li>कामाचे नावः शिवडाव-दारिस्ते मुख्य रस्ता ते हुलेवाडी देसाई घरापर्यंत जाणारा रस्ता खडीकरण डांबरीकरण करणे</li>
+                                                    <li>योजना: जनसुविधा </li>
+                                                    <li>वर्षः 2025-26 </li>
+                                                    <li>ठिकाणः दारीस्ते हुलेवाडी </li>
+                                                    <li>अधिक माहिती : अ प रक्कम-  6.99 लाख </li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                                                        <div class="col-md-3 col-sm-6">
+                                        <div class="projectblock">
+                                                                                            <img src="../Admin-Login/uploads/purn_photos/1797407426_work_photo.jpeg" alt="project-image">
+                                            
+                                            <div class="vikasametex">
+                                                <ul>
+                                                    <li>कामाचे नावः दारीस्ते शाळा   न .3 दुरुस्ती करणे</li>
+                                                    <li>योजना: जिल्हा वार्षिक योजना शाळा दुरुस्ती 2025-26 </li>
+                                                    <li>वर्षः 2025-26 </li>
+                                                    <li>ठिकाणः दारीस्ते शाळा न 3 </li>
+                                                    <li>अधिक माहिती : अ प रक्कम-  3.00 लाख </li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                                            </div>
+
+                        <div class="text-center">
+                            <a href="project.php" class="btn btn-secondary">सर्व प्रकल्प पहा</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- end विकासकामे -->
+
+                <!-- ग्राम पायाभूत सुविधा (progressive) -->
+                
+                <div class="infra-section">
+                    <div class="containerWrapper">
+
+                        <h2>ग्राम पायाभूत सुविधा</h2>
+
+                        <div class="owl-carousel" id="infraSlider">
+
+                            
+                                <div class="item">
+                                    <div class="infra-card">
+
+                                        <h5>ग्रामपंचायतीची लोकसंख्या</h5>
+
+                                        <p class="">
+                                            1035                                        </p>
+
+                                    </div>
+                                </div>
+
+                            
+                                <div class="item">
+                                    <div class="infra-card">
+
+                                        <h5>एकूण कुटुंब संख्या</h5>
+
+                                        <p class="">
+                                            262                                        </p>
+
+                                    </div>
+                                </div>
+
+                            
+                                <div class="item">
+                                    <div class="infra-card">
+
+                                        <h5>जॉबकार्ड धारक कुटुंब संख्या</h5>
+
+                                        <p class="">
+                                            262                                        </p>
+
+                                    </div>
+                                </div>
+
+                            
+                                <div class="item">
+                                    <div class="infra-card">
+
+                                        <h5>बसविण्यात आलेले CCTV</h5>
+
+                                        <p class="">
+                                            0                                        </p>
+
+                                    </div>
+                                </div>
+
+                            
+                                <div class="item">
+                                    <div class="infra-card">
+
+                                        <h5>काढण्यात आलेले आयुष्यमान भारत कार्ड</h5>
+
+                                        <p class="no-data">
+                                            No Data                                        </p>
+
+                                    </div>
+                                </div>
+
+                            
+                                <div class="item">
+                                    <div class="infra-card">
+
+                                        <h5>वृक्षलागवड संख्या</h5>
+
+                                        <p class="no-data">
+                                            No Data                                        </p>
+
+                                    </div>
+                                </div>
+
+                            
+                                <div class="item">
+                                    <div class="infra-card">
+
+                                        <h5>दिव्यांग ओळखपत्र वाटप</h5>
+
+                                        <p class="no-data">
+                                            No Data                                        </p>
+
+                                    </div>
+                                </div>
+
+                            
+                                <div class="item">
+                                    <div class="infra-card">
+
+                                        <h5>रेन वाटर हार्वेस्टिंग संख्या</h5>
+
+                                        <p class="no-data">
+                                            No Data                                        </p>
+
+                                    </div>
+                                </div>
+
+                            
+                                <div class="item">
+                                    <div class="infra-card">
+
+                                        <h5>व्यायामशाळा आहे का?</h5>
+
+                                        <p class="no-data">
+                                            No Data                                        </p>
+
+                                    </div>
+                                </div>
+
+                            
+                                <div class="item">
+                                    <div class="infra-card">
+
+                                        <h5>सार्वजनिक पाणीपुरवठा विहीर संख्या</h5>
+
+                                        <p class="no-data">
+                                            No Data                                        </p>
+
+                                    </div>
+                                </div>
+
+                            
+                                <div class="item">
+                                    <div class="infra-card">
+
+                                        <h5>सार्वजनिक बोअरवेल हातपंप संख्या</h5>
+
+                                        <p class="no-data">
+                                            No Data                                        </p>
+
+                                    </div>
+                                </div>
+
+                            
+                                <div class="item">
+                                    <div class="infra-card">
+
+                                        <h5>पाण्याच्या टाक्यांची संख्या</h5>
+
+                                        <p class="no-data">
+                                            No Data                                        </p>
+
+                                    </div>
+                                </div>
+
+                            
+                                <div class="item">
+                                    <div class="infra-card">
+
+                                        <h5>सार्वजनिक शौचालय संख्या</h5>
+
+                                        <p class="no-data">
+                                            No Data                                        </p>
+
+                                    </div>
+                                </div>
+
+                            
+                                <div class="item">
+                                    <div class="infra-card">
+
+                                        <h5>सार्वजनिक कचराकुड्या संख्या</h5>
+
+                                        <p class="no-data">
+                                            No Data                                        </p>
+
+                                    </div>
+                                </div>
+
+                            
+                                <div class="item">
+                                    <div class="infra-card">
+
+                                        <h5>घनकचरा व्यवस्थापन प्रकल्प संख्या</h5>
+
+                                        <p class="no-data">
+                                            No Data                                        </p>
+
+                                    </div>
+                                </div>
+
+                            
+                                <div class="item">
+                                    <div class="infra-card">
+
+                                        <h5>रस्त्यावरील पथदिवे संख्या</h5>
+
+                                        <p class="no-data">
+                                            No Data                                        </p>
+
+                                    </div>
+                                </div>
+
+                            
+                                <div class="item">
+                                    <div class="infra-card">
+
+                                        <h5>प्राथमिक शाळांची संख्या</h5>
+
+                                        <p class="no-data">
+                                            No Data                                        </p>
+
+                                    </div>
+                                </div>
+
+                            
+                                <div class="item">
+                                    <div class="infra-card">
+
+                                        <h5>माध्यमिक शाळांची संख्या</h5>
+
+                                        <p class="no-data">
+                                            No Data                                        </p>
+
+                                    </div>
+                                </div>
+
+                            
+                                <div class="item">
+                                    <div class="infra-card">
+
+                                        <h5>उच्च माध्यमिक शाळांची संख्या</h5>
+
+                                        <p class="no-data">
+                                            No Data                                        </p>
+
+                                    </div>
+                                </div>
+
+                            
+                                <div class="item">
+                                    <div class="infra-card">
+
+                                        <h5>अंगणवाडी संख्या</h5>
+
+                                        <p class="no-data">
+                                            No Data                                        </p>
+
+                                    </div>
+                                </div>
+
+                            
+                                <div class="item">
+                                    <div class="infra-card">
+
+                                        <h5>सार्वजनिक इमारतींची संख्या</h5>
+
+                                        <p class="no-data">
+                                            No Data                                        </p>
+
+                                    </div>
+                                </div>
+
+                            
+                                <div class="item">
+                                    <div class="infra-card">
+
+                                        <h5>जिल्हा मुख्यालय पासून ग्रामपंचायतीचे अंतर (कि.मी)</h5>
+
+                                        <p class="no-data">
+                                            No Data                                        </p>
+
+                                    </div>
+                                </div>
+
+                            
+                                <div class="item">
+                                    <div class="infra-card">
+
+                                        <h5>तालुका मुख्यालय पासून अंतर (कि.मी)</h5>
+
+                                        <p class="no-data">
+                                            No Data                                        </p>
+
+                                    </div>
+                                </div>
+
+                            
+                                <div class="item">
+                                    <div class="infra-card">
+
+                                        <h5>गावात बस येते का?</h5>
+
+                                        <p class="no-data">
+                                            No Data                                        </p>
+
+                                    </div>
+                                </div>
+
+                            
+                                <div class="item">
+                                    <div class="infra-card">
+
+                                        <h5>गावात बँक आहे का?</h5>
+
+                                        <p class="no-data">
+                                            No Data                                        </p>
+
+                                    </div>
+                                </div>
+
+                            
+                                <div class="item">
+                                    <div class="infra-card">
+
+                                        <h5>गावात प्राथमिक आरोग्य केंद्र/उपकेंद्र आहे का?</h5>
+
+                                        <p class="no-data">
+                                            No Data                                        </p>
+
+                                    </div>
+                                </div>
+
+                            
+                                <div class="item">
+                                    <div class="infra-card">
+
+                                        <h5>पर्यटकांसाठी होम स्टे उपलब्ध आहे का?</h5>
+
+                                        <p class="no-data">
+                                            No Data                                        </p>
+
+                                    </div>
+                                </div>
+
+                            
+                                <div class="item">
+                                    <div class="infra-card">
+
+                                        <h5>पर्यटकांसाठी हॉटेल जेवण व निवास व्यवस्था आहे का?</h5>
+
+                                        <p class="no-data">
+                                            No Data                                        </p>
+
+                                    </div>
+                                </div>
+
+                            
+                                <div class="item">
+                                    <div class="infra-card">
+
+                                        <h5>वाचनालय आहे का?</h5>
+
+                                        <p class="no-data">
+                                            No Data                                        </p>
+
+                                    </div>
+                                </div>
+
+                            
+                                <div class="item">
+                                    <div class="infra-card">
+
+                                        <h5>खेळाचे मैदान आहे का?</h5>
+
+                                        <p class="no-data">
+                                            No Data                                        </p>
+
+                                    </div>
+                                </div>
+
+                            
+                        </div>
+
+                        <div class="text-center" style="margin-top:15px;">
+                            <a class="btn btn-secondary" href="about.php#tab5">
+                                सर्व पहा
+                            </a>
+                        </div>
+
+                    </div>
+                </div>
+
+                <style>
+                    .infra-section {
+                        padding: 40px 0;
+                        background: #f5f5f5;
+                    }
+                    .infra-section h2 {
+                        margin-bottom: 25px;
+                        font-weight: 600;
+                    }
+                    #infraSlider .item {
+                        padding: 0 10px;
+                    }
+                    .infra-card {
+                        min-height: 110px;
+                        padding: 18px 15px;
+                        text-align: center;
+                        background: #fff;
+                        border-radius: 10px;
+                        box-shadow: 0 2px 8px rgba(0,0,0,.12);
+                    }
+                    .infra-card h5 {
+                        font-size: 16px;
+                        font-weight: 600;
+                        color: #000;
+                        margin: 0 0 12px;
+                        min-height: 40px;
+                    }
+                    .infra-card p {
+                        font-size: 18px;
+                        font-weight: 700;
+                        color: green;
+                        margin: 0;
+                    }
+                    .infra-card p.no-data {
+                        color: #999;
+                        font-weight: 500;
+                    }
+                </style>
+                <!-- end ग्राम पायाभूत सुविधा -->
+
+                <!-- footerSection -->
+                <div id="contact" class="footer">
+                    <div class="container">
+                        <div class="row">
+                            <div class="col-sm-3">
+                                <h4>Social Media</h4>
+                                <div class="foottext">
+                                    <p>ग्रामपंचायत कार्यालयाची अधिकृत समाज माध्यमे</p>
+                                    <div class="dispaly-flex">
+                                                                            </div>
+                                    <div class="footer-icon">
+                                        <div class="outer-box">
+                                                                                            <a href="https://www.facebook.com/profile.php?id=100094311852815" target="_blank"><i class="fab fa-facebook" aria-hidden="true"></i></a>
+                                                                                    </div>
+                                        <div class="outer-box">
+                                                                                            <a href="https://www.instagram.com/vpdariste1957?igsh=MWNxY3hnMXVhaGZ6cg==" target="_blank"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+                                                                                    </div>
+                                        <div class="outer-box">
+                                                                                            <a href="https://youtube.com" target="_blank"><i class="fab fa-youtube" aria-hidden="true"></i></a>
+                                                                                    </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-sm-3">
+                                <h4>महत्वाची संकेतस्थळे</h4>
+                                <ul class="footerUls">
+                                    <li><a href="https://rdd.maharashtra.gov.in/">ग्रामविकास विभाग</a></li>
+                                    <li><a href="https://maharashtra.gov.in/">महाराष्ट्र शासन</a></li>
+                                    <li><a href="https://egramswaraj.gov.in/">ई-ग्रामस्वराज</a></li>
+                                    <li><a href="https://nrega.dord.gov.in/">MGNREGA</a></li>
+                                    <li><a href="https://gr.maharashtra.gov.in/">शासन निर्णय</a></li>
+                                    <li><a href="https://majhigrampanchayat.com/">माझी ग्रामपंचायत</a></li>
+                                </ul>
+                            </div>
+
+                            <div class="col-sm-2">
+                                <h4>महत्वाची पाने</h4>
+                                <ul class="footerUls">
+                                    <li class="active"><a href="index.php">मुखपृष्ठ</a></li>
+                                    <li><a href="about.php">ग्रामपंचायतीबद्दल</a></li>
+                                    <li><a href="citizen-service.php">लोकसेवा</a></li>
+                                    <li><a href="project.php">विकासकामे</a></li>
+                                    <li><a href="schemes.php">योजना</a></li>
+                                    <li><a href="notice-board.php">नोटीस बोर्ड</a></li>
+                                    <li><a href="news-blogs.php">बातम्या</a></li>
+                                    <li><a href="photo-gallery.php">फोटो गॅलरी</a></li>
+                                </ul>
+                            </div>
+
+                            
+                            <div class="col-sm-4">
+                                <h4>संपर्क माहिती</h4>
+                                <div class="space-y-3">
+                                    <div class="text-white">
+                                        <i class="fa fa-map-marker" aria-hidden="true"></i>
+                                        <p>ग्रामपंचायत कार्यालय <span></span> <br>
+                                            दारिस्ते<br>
+                                            कणकवली<br>
+                                            सिंधुदुर्ग<br>
+                                        </p>
+                                    </div>
+
+                                    <a href="#"><i class="fa fa-phone-square" aria-hidden="true"></i>9421566864</a> <br>
+                                    <a href="#"><i class="fa fa-envelope" aria-hidden="true"></i>vpdariste@gmail.com</a>
+
+                                    <div class="text-white">
+                                        <i class="fa fa-clock" aria-hidden="true"></i>
+                                        <p>सोमवार - शुक्रवार<br>सकाळ 09:45 - संध्याकाळ 06:15</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="copyright">
+                                <p>copyright@2025, हे ग्रामपंचायतीचे अधिकृत संकेतस्थळ आहे. रचना, विकसन आणि देखभाल- <a style="color: #c8a233;font-weight: 600;" href="https://gpweb.in/">MAJHIGRAM TECH</a></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <a href="#" class="scrollup"><i class="fa fa-angle-up"></i></a>
+
+                <!-- animation js -->
+                <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+                <!-- jQuery library -->
+                <script type="text/javascript" src="assets/js/jquery.min.js"></script>
+                <script type="text/javascript" src="assets/js/bootstrap.min.js"></script>
+                <script type="text/javascript" src="assets/js/jquery.transit.min.js"></script>
+                <script type="text/javascript" src="assets/js/modernizr.custom.js"></script>
+                <script type="text/javascript" src="assets/js/theme.js"></script>
+
+                <!-- Fancybox jQuery -->
+                <script type="text/javascript" src="assets/fancybox/jquery.mousewheel-3.0.6.pack.js"></script>
+                <script type="text/javascript" src="assets/fancybox/jquery.fancybox.js?v=2.1.4"></script>
+
+                <!-- owl carousel -->
+                <script type="text/javascript" src="assets/owl/owl.carousel.js"></script>
+
+                <!-- custom jquery -->
+                <script type="text/javascript" src="assets/js/custom.js"></script>
+                <script src="assets/aos-master/dist/aos.js"></script>
+
+                <!-- key counter -->
+                <script type="text/javascript" src="assets/js/waypoints.min.js"></script>
+                <script type="text/javascript" src="assets/js/jquery.counterup.min.js"></script>
+
+                <!-- Carousels (Owl 1.x) - must stay after custom.js -->
+                <script>
+                                    $(window).on('load', function () {
+
+                                    // Ministers & officers
+                                    $("#ministerSlider").owlCarousel({
+                                    items: 3,
+                                            itemsDesktop: [1199, 3],
+                                            itemsTablet: [768, 2],
+                                            itemsMobile: [479, 1],
+                                            autoPlay: 3000,
+                                            stopOnHover: true,
+                                            pagination: false
+                                    });
+                                    // District / taluka officers
+                                    $("#districtSlider").owlCarousel({
+                                    items: 3,
+                                            itemsDesktop: [1199, 3],
+                                            itemsTablet: [768, 2],
+                                            itemsMobile: [479, 1],
+                                            autoPlay: 3000,
+                                            stopOnHover: true,
+                                            pagination: false
+                                    });
+                                    // Gram panchayat officers + staff
+                                    $("#gpStaffSlider").owlCarousel({
+                                    items: 3,
+                                            itemsDesktop: [1199, 3],
+                                            itemsTablet: [768, 2],
+                                            itemsMobile: [479, 1],
+                                            autoPlay: 3000,
+                                            stopOnHover: true,
+                                            pagination: false
+                                    });
+                                    // Gram payabhut suvidha
+                                    $("#infraSlider").owlCarousel({
+                                    items: 4,
+                                            itemsDesktop: [1199, 4],
+                                            itemsTablet: [768, 2],
+                                            itemsMobile: [479, 1],
+                                            autoPlay: 3000,
+                                            stopOnHover: true,
+                                            pagination: false
+                                    });
+                                    });
+                </script>
+
+        </body>
+    </html>
+
+    
